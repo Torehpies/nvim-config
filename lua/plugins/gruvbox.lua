@@ -1,4 +1,24 @@
 return {
+	"scottmckendry/cyberdream.nvim",
+	lazy = false,
+	priority = 1000,
+	config = function()
+		require("cyberdream").setup({
+		})
+		vim.cmd.colorscheme "cyberdream"
+		-- Add a custom keybinding to toggle the colorscheme gf
+		vim.api.nvim_set_keymap("n", "<leader>tt", ":CyberdreamToggleMode<CR>", { noremap = true, silent = true })
+		-- The event data property will contain a string with either "default" or "light" respectively
+		vim.api.nvim_create_autocmd("User", {
+			pattern = "CyberdreamToggleMode",
+			callback = function(event)
+				-- Your custom code here!
+				-- For example, notify the user that the colorscheme has been toggled
+				print("Switched to " .. event.data .. " mode!")
+			end,
+		})
+	end,
+	--[[
 	"catppuccin/nvim",
 	name = "catppuccin",
 	lazy = false,
@@ -17,7 +37,6 @@ return {
 		})
 		vim.cmd.colorscheme "catppuccin-frappe"
 	end,
-	--[[
 	"rebelot/kanagawa.nvim",
 	lazy = false,
 	priority = 1000,

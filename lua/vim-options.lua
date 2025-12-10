@@ -10,11 +10,11 @@ vim.opt.shiftwidth = 2
 
 vim.opt.swapfile = false
 
--- Navigate vim panes better
-vim.keymap.set('n', '<c-k>', ':wincmd k<CR>')
-vim.keymap.set('n', '<c-j>', ':wincmd j<CR>')
-vim.keymap.set('n', '<c-h>', ':wincmd h<CR>')
-vim.keymap.set('n', '<c-l>', ':wincmd l<CR>')
+-- -- Navigate vim panes better
+-- vim.keymap.set('n', '<c-k>', ':wincmd k<CR>')
+-- vim.keymap.set('n', '<c-j>', ':wincmd j<CR>')
+-- vim.keymap.set('n', '<c-h>', ':wincmd h<CR>')
+-- vim.keymap.set('n', '<c-l>', ':wincmd l<CR>')
 
 vim.keymap.set('n', '<leader>h', ':nohlsearch<CR>')
 vim.wo.number = true
@@ -25,8 +25,9 @@ vim.keymap.set("n", "<C-Down>", ":resize -2<CR>", { desc = "Decrease window heig
 vim.keymap.set("n", "<C-Left>", ":vertical resize -2<CR>", { desc = "Decrease window width" })
 vim.keymap.set("n", "<C-Right>", ":vertical resize +2<CR>", { desc = "Increase window width" })
 
--- Balance all windows
-vim.keymap.set("n", "<leader>=", "<C-w>=", { desc = "Balance window sizes" })
-
--- Maximize current window
-vim.keymap.set("n", "<leader>m", ":resize | vertical resize<CR>", { desc = "Maximize window" })
+vim.keymap.set('n', '<C-k>', vim.diagnostic.open_float, { desc = "Show diagnostics" })
+-- -- Balance all windows
+-- vim.keymap.set("n", "<leader>=", "<C-w>=", { desc = "Balance window sizes" })
+-- 
+-- -- Maximize current window
+-- vim.keymap.set("n", "<leader>m", ":resize | vertical resize<CR>", { desc = "Maximize window" })
